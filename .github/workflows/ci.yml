@@ -17,5 +17,5 @@ jobs:
         uses: ludeeus/action-shellcheck@master
         with:
           severity: warning
-          # 只检查 skill 的脚本，忽略无关文件
-          path: skills/obsidian-capture/scripts
+          # 检查 skill 的所有脚本（ludeeus 用 additional_files 指定文件）
+          additional_files: skills/obsidian-capture/scripts/find-vault.sh
