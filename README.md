@@ -2,6 +2,11 @@
 
 > Claude Code skill：把会话内容/讨论结论**一键采集进 Obsidian vault**。
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform: macOS](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-blue.svg)](#)
+[![Shellcheck](https://img.shields.io/badge/Shellcheck-passing-brightgreen.svg)](.github/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/Version-v0.1.0-purple.svg)](https://github.com/seeker0733/obsidian-capture/releases/tag/v0.1.0)
+
 `obsidian-capture` 是一个 Claude Code 的 skill。当你对 Claude 说「把 xxx 输出到 Obsidian」「总结这段会话存成笔记」，它会自动触发，把内容写成一篇带 frontmatter 和 `[[双链]]` 的 markdown 笔记，存进你的 Obsidian vault。
 
 ---
