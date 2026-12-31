@@ -30,7 +30,7 @@ description: 把当前会话内容或总结一键采集/写入 Obsidian vault。
 
 1. 读取 `~/Library/Application Support/obsidian/obsidian.json`
 2. 取 `vaults` 中 `open: true`（或最近使用）的那个 vault 路径
-3. 找不到时回退到硬编码的默认路径（见脚本内 `FALLBACK_VAULT`）
+3. 找不到配置时，向用户询问 vault 路径（提示设置 `OBSIDIAN_VAULT` 环境变量），**不硬编码猜测**
 4. 找到后 `echo` 输出 vault 根目录绝对路径
 
 如果脚本输出为空或报错，向用户说明并询问 vault 路径，**不要静默猜测**。

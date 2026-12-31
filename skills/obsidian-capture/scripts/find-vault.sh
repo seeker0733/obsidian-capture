@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
 # find-vault.sh - 定位 Obsidian vault 根目录
 # 优先级：
-#   1. $OBSIDIAN_VAULT 环境变量（显式指定）
+#   1. $OBSIDIAN_VAULT 环境变量（用户显式指定）
 #   2. obsidian.json 中 open:true 的 vault
 #   3. obsidian.json 中任意一个 vault
-#   4. FALLBACK_VAULT 硬编码
-# 输出：vault 根目录绝对路径；失败时退出码 1，无输出。
+#   失败：退出码 1，输出错误信息到 stderr（提示用户自己提供路径），不硬编码猜测。
+# 输出（成功）：vault 根目录绝对路径
 
 set -euo pipefail
-
-# 你的默认 vault（脚本找不到配置时兜底用）
-FALLBACK_VAULT="${OBSIDIAN_VAULT_FALLBACK:-$HOME/obsidian/seeker}"
 
 # 1. 环境变量显式指定
 if [ -n "${OBSIDIAN_VAULT:-}" ]; then
@@ -60,10 +57,9 @@ PY
   fi
 fi
 
-# 4. 兜底
-if [ -d "$FALLBACK_VAULT" ]; then
-  echo "$FALLBACK_VAULT"
-  exit 0
-fi
-
+# 4. 找不到：不硬编码猜测，明确报错提示用户
+echo "错误：无法自动定位 Obsidian vault。" >&2
+echo "请设置环境变量 OBSIDIAN_VAULT 指向你的 vault 目录，例如：" >&2
+echo "  export OBSIDIAN_VAULT=\"\$HOME/Documents/MyVault\"" >&2
+echo "然后在 Claude Code 里重试。" >&2
 exit 1

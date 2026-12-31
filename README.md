@@ -93,10 +93,10 @@ skill 自动触发 ──► scripts/find-vault.sh 定位 vault（读 obsidian.j
 ```
 
 **vault 定位优先级**：
-1. `$OBSIDIAN_VAULT` 环境变量（显式指定）
+1. `$OBSIDIAN_VAULT` 环境变量（用户显式指定）
 2. `obsidian.json` 里 `open: true` 的库
 3. `obsidian.json` 里任意一个库
-4. `FALLBACK_VAULT`（默认 `~/obsidian/seeker`）
+4. 都找不到 → 明确报错，提示用户设置 `OBSIDIAN_VAULT`（**不硬编码猜测**）
 
 ## 目录结构
 
@@ -120,7 +120,8 @@ obsidian-capture/
 - 用 `/obsidian-capture` 手动调用试试。
 
 **脚本找不到我的 vault？**
-- 设置环境变量 `OBSIDIAN_VAULT=/路径/到/vault`，或在 `find-vault.sh` 里改 `FALLBACK_VAULT`。
+- 设置环境变量 `OBSIDIAN_VAULT=/路径/到/vault`，例如 `export OBSIDIAN_VAULT="$HOME/Documents/MyVault"`。
+- 脚本不会硬编码猜测路径，找不到时会在 `stderr` 报错并提示你设置该变量。
 
 **会覆盖已有笔记吗？**
 - 不会。文件名冲突时自动加 `-2`、`-3` 后缀。
